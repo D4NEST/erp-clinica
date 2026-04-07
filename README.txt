@@ -25,13 +25,48 @@ INSTALACIÓN RÁPIDA
 USUARIOS DEL SISTEMA
 --------------------
 
-Admin:
-  Email: admin@clinica.com
-  Contraseña: 123456!
+IMPORTANTE: Las contraseñas son texto plano (sin encriptación).
+Actualiza el SQL antes de importar si deseas cambiarlas.
 
-Pasante:
-  Email: pasante@clinica.com
-  Contraseña: 02120212
+1. Administrador
+   Email:      admin@clinica.com
+   Contraseña: 123456
+   Rol:        admin
+   Permisos:   Acceso total. Puede ver, crear, editar y eliminar
+               pacientes, citas y médicos. Accede a backups y
+               gestión de usuarios.
+
+2. Recepcionista
+   Email:      recepcion@clinica.com
+   Contraseña: 123456
+   Rol:        recepcionista
+   Permisos:   Puede crear y editar pacientes y citas.
+               No puede eliminar registros ni acceder a
+               backups ni gestión de usuarios.
+
+3. Visualizador
+   Email:      viewer@clinica.com
+   Contraseña: 123456
+   Rol:        visualizador
+   Permisos:   Solo lectura. Puede consultar pacientes, citas
+               y médicos pero no puede crear, editar ni eliminar
+               ningún registro.
+
+RESUMEN DE PERMISOS POR ROL
+----------------------------
+
+Acción                  | Admin | Recepcionista | Visualizador
+------------------------|-------|---------------|-------------
+Ver pacientes           |  SI   |      SI       |     SI
+Crear/editar pacientes  |  SI   |      SI       |     NO
+Eliminar pacientes      |  SI   |      NO       |     NO
+Ver citas               |  SI   |      SI       |     SI
+Crear/editar citas      |  SI   |      SI       |     NO
+Eliminar citas          |  SI   |      NO       |     NO
+Ver médicos             |  SI   |      SI       |     SI
+Gestionar médicos       |  SI   |      NO       |     NO
+Backups                 |  SI   |      NO       |     NO
+Gestión de usuarios     |  SI   |      NO       |     NO
 
 ESTRUCTURA DEL PROYECTO
 ------------------------
@@ -84,7 +119,8 @@ Error de conexión:
 
 No puedo iniciar sesión:
 - Verificar que importaste database.sql
-- Usar las credenciales exactas (con símbolos)
+- Usar las credenciales exactas listadas arriba
+- Las contraseñas son simples, sin símbolos especiales
 
 Páginas en blanco:
 - Revisar logs: C:\xampp\apache\logs\error.log

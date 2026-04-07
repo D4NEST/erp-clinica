@@ -4,11 +4,8 @@
 class PacienteController {
     
     public function __construct() {
-        // Verificar que el usuario está logueado
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?action=login');
-            exit;
-        }
+        require_once 'helpers/permisos.php';
+        verificarSesion();
     }
 
     // Listar todos los pacientes
@@ -27,6 +24,7 @@ class PacienteController {
 
     // Mostrar formulario para crear paciente
     public function crear() {
+        soloEdicion(); // solo admin y recepcionista
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Procesar el formulario
             $this->guardar();
@@ -62,6 +60,7 @@ class PacienteController {
 
     // Mostrar formulario para editar paciente
     public function editar($id) {
+        soloEdicion(); // solo admin y recepcionista
         require_once 'models/Paciente.php';
         $paciente = new Paciente();
         
@@ -97,6 +96,7 @@ class PacienteController {
 
     // Eliminar paciente
     public function eliminar($id) {
+        soloAdmin(); // solo admin puede eliminar
         require_once 'models/Paciente.php';
         $paciente = new Paciente();
         
@@ -157,7 +157,9 @@ class PacienteController {
                         <div class="page-title">
                             <h1>Gestión de Pacientes</h1>
                             <div class="header-buttons">
+                                <?php if (puedeEditar()): ?>
                                 <a href="index.php?action=paciente_crear" class="btn btn-sm">+ Nuevo Paciente</a>
+                                <?php endif; ?>
                                 <a href="index.php?action=dashboard" class="btn btn-sm">← Volver</a>
                             </div>
                         </div>
