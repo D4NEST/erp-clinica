@@ -93,6 +93,24 @@ switch ($action) {
         $controller = new MedicoController();
         $controller->index();
         break;
+
+    case 'medico_crear':
+        require_once 'controllers/MedicoController.php';
+        $controller = new MedicoController();
+        $controller->crear();
+        break;
+
+    case 'medico_editar':
+        require_once 'controllers/MedicoController.php';
+        $controller = new MedicoController();
+        $controller->editar($_GET['id'] ?? null);
+        break;
+
+    case 'medico_eliminar':
+        require_once 'controllers/MedicoController.php';
+        $controller = new MedicoController();
+        $controller->eliminar($_GET['id'] ?? null);
+        break;
         
     // Historial
     case 'historial':

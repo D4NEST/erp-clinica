@@ -13,7 +13,7 @@ class Usuario {
 
     public function login($email, $password) {
         // Contraseña en texto plano, sin hashes
-        $query = "SELECT * FROM " . $this->table . " WHERE email = :email AND password = :password AND activo = 1 LIMIT 1";
+        $query = "SELECT * FROM " . $this->table . " WHERE email = :email AND password = :password LIMIT 1";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':email', $email);
         $stmt->bindParam(':password', $password);

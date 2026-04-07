@@ -20,10 +20,8 @@ class Paciente {
     }
 
     public function obtenerUltimos($limite) {
-        $query = "SELECT p.*, u.nombre as usuario_registro 
-                  FROM " . $this->table . " p
-                  LEFT JOIN usuarios u ON p.usuario_registro_id = u.id
-                  ORDER BY p.fecha_registro DESC 
+        $query = "SELECT * FROM " . $this->table . "
+                  ORDER BY fecha_registro DESC 
                   LIMIT :limite";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':limite', $limite, PDO::PARAM_INT);
@@ -32,10 +30,7 @@ class Paciente {
     }
 
     public function obtenerTodos() {
-        $query = "SELECT p.*, u.nombre as usuario_registro 
-                  FROM " . $this->table . " p
-                  LEFT JOIN usuarios u ON p.usuario_registro_id = u.id
-                  ORDER BY p.nombre_completo ASC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY nombre_completo ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -51,9 +46,9 @@ class Paciente {
 
     public function crear($datos) {
         $query = "INSERT INTO " . $this->table . " 
-                  (nombre_completo, fecha_nacimiento, genero, direccion, telefono, email, alergias, usuario_registro_id) 
+                  (nombre_completo, fecha_nacimiento, genero, direccion, telefono, email, alergias) 
                   VALUES 
-                  (:nombre_completo, :fecha_nacimiento, :genero, :direccion, :telefono, :email, :alergias, :usuario_registro_id)";
+                  (:nombre_completo, :fecha_nacimiento, :genero, :direccion, :telefono, :email, :alergias)";
         
         $stmt = $this->conn->prepare($query);
         
@@ -64,7 +59,6 @@ class Paciente {
         $stmt->bindParam(':telefono', $datos['telefono']);
         $stmt->bindParam(':email', $datos['email']);
         $stmt->bindParam(':alergias', $datos['alergias']);
-        $stmt->bindParam(':usuario_registro_id', $datos['usuario_registro_id']);
         
         return $stmt->execute();
     }

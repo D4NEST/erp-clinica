@@ -72,25 +72,33 @@ ESTRUCTURA DEL PROYECTO
 ------------------------
 
 erp-clinica/
-├── index.php              - Punto de entrada
+├── index.php              - Punto de entrada y rutas
 ├── logout.php             - Cerrar sesión
-├── config/                - Configuraciones
+├── config/                - Configuración de BD
+├── helpers/               - Funciones de permisos por rol
 ├── models/                - Modelos (acceso a datos)
-├── controllers/           - Controladores (lógica)
-├── views/                 - Vistas (interfaz)
-├── assets/                - CSS, JS, imágenes
-├── backups/               - Respaldos de BD
+├── controllers/           - Controladores (lógica de negocio)
+├── views/                 - Vistas por módulo
+│   ├── auth/              - Login
+│   ├── dashboard/         - Panel principal
+│   ├── pacientes/         - Gestión de pacientes
+│   ├── citas/             - Gestión de citas
+│   ├── medicos/           - Gestión de médicos
+│   └── backups/           - Backups de BD
+├── assets/                - CSS y recursos
+├── backups/               - Archivos .sql generados
 └── docs/                  - Documentación
 
 FUNCIONALIDADES
 ---------------
 
-✓ Sistema de login con roles
-✓ Dashboard con estadísticas
-✓ Gestión de Citas
-✓ Gestión de Médicos
-✓ Gestión de Pacientes
-✓ Control de acceso por roles
+✓ Sistema de login con 3 roles (admin, recepcionista, visualizador)
+✓ Dashboard con estadísticas en tiempo real
+✓ Gestión completa de Pacientes (crear, editar, eliminar)
+✓ Gestión completa de Citas (crear, editar, eliminar, estados)
+✓ Gestión completa de Médicos (crear, editar, eliminar, activo/ausente)
+✓ Control de acceso por rol en cada acción
+✓ Backup de base de datos desde la interfaz (descarga .sql)
 ✓ Diseño responsive
 
 ARQUITECTURA

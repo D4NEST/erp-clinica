@@ -1,9 +1,7 @@
 <?php
-// Verificar sesión
-if (!isset($_SESSION['user_id'])) {
-    header('Location: index.php?action=login');
-    exit;
-}
+if (!isset($_SESSION['user_id'])) { header('Location: index.php?action=login'); exit; }
+require_once 'helpers/permisos.php';
+$rol = $_SESSION['user_rol'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -14,80 +12,83 @@ if (!isset($_SESSION['user_id'])) {
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-    <div class="screen active">
-        <!-- Header -->
-        <div class="dashboard-header">
-            <div class="header-logo">
-                <div class="header-titles">
-                    <h1>ERP Clínica Salud</h1>
-                </div>
-            </div>
-            <div class="user-info">
-                <div class="user-avatar">
-                    <?php echo strtoupper(substr($_SESSION['user_nombre'] ?? 'U', 0, 1)); ?>
-                </div>
-                <span><?php echo $_SESSION['user_nombre'] ?? 'Usuario'; ?> (<?php echo $_SESSION['user_rol'] ?? ''; ?>)</span>
-                <a href="logout.php" class="logout-btn">Cerrar Sesión</a>
-            </div>
+<div class="screen active">
+    <div class="dashboard-header">
+        <div class="header-logo">
+            <div class="header-titles"><h1>ERP Clínica Salud</h1></div>
         </div>
+        <div class="user-info">
+            <div class="user-avatar"><?php echo strtoupper(substr($_SESSION['user_nombre'], 0, 1)); ?></div>
+            <span><?php echo htmlspecialchars($_SESSION['user_nombre']); ?></span>
+            <a href="logout.php" class="logout-btn">Cerrar Sesión</a>
+        </div>
+    </div>
 
-        <!-- Main Content -->
-        <div class="dashboard-main">
-            <div class="container">
-                <!-- Page Title -->
-                <div class="page-title">
-                    <h1>Gestión de Citas</h1>
-                    <a href="index.php?action=dashboard" class="btn btn-secondary">← Volver al Dashboard</a>
+    <div class="dashboard-main">
+        <div class="container">
+            <div class="page-title">
+                <h1>Gestión de Citas</h1>
+                <div class="header-buttons">
+                    <?php if (puedeEditar()): ?>
+                    <a href="index.php?action=cita_crear" class="btn btn-sm">+ Nueva Cita</a>
+                    <?php endif; ?>
+                    <a href="index.php?action=dashboard" class="btn btn-sm">← Volver</a>
                 </div>
+            </div>
 
-                <!-- Tabla de Citas -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2>Lista de Citas</h2>
-                        <a href="index.php?action=cita_crear" class="btn btn-primary">+ Nueva Cita</a>
-                    </div>
-                    <div class="card-body">
+            <?php if (isset($_GET['mensaje'])): ?>
+                <div class="alert alert-success" style="display:block;margin-bottom:20px;">
+                    <?php
+                    $msgs = ['creada'=>'Cita creada','actualizada'=>'Cita actualizada','eliminada'=>'Cita eliminada'];
+                    echo $msgs[$_GET['mensaje']] ?? 'Operación exitosa';
+                    ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                                <?php if (puedeEditar()): ?><th>Acciones</th><?php endif; ?>
+                            </tr>
+                        </thead>
+                        <tbody>
                         <?php if (empty($citas)): ?>
-                            <p style="text-align: center; padding: 20px; color: #666;">No hay citas registradas</p>
+                            <tr><td colspan="7" style="text-align:center;padding:20px;color:#666;">No hay citas registradas</td></tr>
                         <?php else: ?>
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Paciente</th>
-                                        <th>Médico</th>
-                                        <th>Fecha</th>
-                                        <th>Hora</th>
-                                        <th>Estado</th>
-                                        <th>Acciones</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php foreach ($citas as $cita): ?>
-                                        <tr>
-                                            <td><?php echo $cita['id']; ?></td>
-                                            <td><?php echo htmlspecialchars($cita['paciente_nombre'] ?? 'N/A'); ?></td>
-                                            <td><?php echo htmlspecialchars($cita['medico_nombre'] ?? 'N/A'); ?></td>
-                                            <td><?php echo date('d/m/Y', strtotime($cita['fecha_cita'])); ?></td>
-                                            <td><?php echo date('H:i', strtotime($cita['hora_cita'])); ?></td>
-                                            <td>
-                                                <span class="badge badge-<?php echo $cita['estado']; ?>">
-                                                    <?php echo ucfirst($cita['estado']); ?>
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <a href="index.php?action=cita_editar&id=<?php echo $cita['id']; ?>" class="btn btn-sm btn-primary">Editar</a>
-                                                <a href="index.php?action=cita_eliminar&id=<?php echo $cita['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar esta cita?')">Eliminar</a>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
+                            <?php foreach ($citas as $c): ?>
+                            <tr>
+                                <td><?php echo $c['id']; ?></td>
+                                <td><?php echo htmlspecialchars($c['paciente_nombre'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($c['medico_nombre'] ?? 'N/A'); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($c['fecha_cita'])); ?></td>
+                                <td><?php echo substr($c['hora_cita'], 0, 5); ?></td>
+                                <td><?php echo ucfirst($c['estado']); ?></td>
+                                <?php if (puedeEditar()): ?>
+                                <td>
+                                    <a href="index.php?action=cita_editar&id=<?php echo $c['id']; ?>" class="action-btn">✏️</a>
+                                    <?php if (esAdmin()): ?>
+                                    <a href="index.php?action=cita_eliminar&id=<?php echo $c['id']; ?>" class="action-btn"
+                                       onclick="return confirm('¿Eliminar esta cita?')">🗑️</a>
+                                    <?php endif; ?>
+                                </td>
+                                <?php endif; ?>
+                            </tr>
+                            <?php endforeach; ?>
                         <?php endif; ?>
-                    </div>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </body>
 </html>

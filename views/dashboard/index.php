@@ -38,7 +38,6 @@ $rol = $_SESSION['user_rol'] ?? '';
             <div class="user-avatar"><?php echo strtoupper(substr($_SESSION['user_nombre'], 0, 1)); ?></div>
             <span>
                 <?php echo htmlspecialchars($_SESSION['user_nombre']); ?>
-                <small style="opacity:.7">(<?php echo $rol; ?>)</small>
             </span>
             <a href="logout.php" class="logout-btn">Cerrar Sesión</a>
         </div>
@@ -132,17 +131,7 @@ $rol = $_SESSION['user_rol'] ?? '';
             </div>
 
             <!-- Leyenda de permisos -->
-            <div class="card" style="margin-top:30px; padding:15px;">
-                <strong>Tu rol: <?php echo strtoupper($rol); ?></strong> &nbsp;—&nbsp;
-                <?php if ($rol === 'admin'): ?>
-                    Acceso total: puedes ver, crear, editar y eliminar todo.
-                <?php elseif ($rol === 'recepcionista'): ?>
-                    Puedes crear y editar pacientes y citas. No puedes eliminar ni acceder a backups/usuarios.
-                <?php else: ?>
-                    Solo puedes visualizar información. No puedes crear, editar ni eliminar.
-                <?php endif; ?>
-            </div>
-
+            
         </div>
     </div>
 </div>

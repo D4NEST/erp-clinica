@@ -54,5 +54,50 @@ class Cita {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function obtenerPorId($id) {
+        $query = "SELECT * FROM " . $this->table . " WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function crear($datos) {
+        $query = "INSERT INTO " . $this->table . " (paciente_id, medico_id, fecha_cita, hora_cita, motivo, estado)
+                  VALUES (:paciente_id, :medico_id, :fecha_cita, :hora_cita, :motivo, :estado)";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':paciente_id', $datos['paciente_id']);
+        $stmt->bindParam(':medico_id',   $datos['medico_id']);
+        $stmt->bindParam(':fecha_cita',  $datos['fecha_cita']);
+        $stmt->bindParam(':hora_cita',   $datos['hora_cita']);
+        $stmt->bindParam(':motivo',      $datos['motivo']);
+        $stmt->bindParam(':estado',      $datos['estado']);
+        return $stmt->execute();
+    }
+
+    public function actualizar($id, $datos) {
+        $query = "UPDATE " . $this->table . " 
+                  SET paciente_id = :paciente_id, medico_id = :medico_id,
+                      fecha_cita = :fecha_cita, hora_cita = :hora_cita,
+                      motivo = :motivo, estado = :estado
+                  WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id',          $id);
+        $stmt->bindParam(':paciente_id', $datos['paciente_id']);
+        $stmt->bindParam(':medico_id',   $datos['medico_id']);
+        $stmt->bindParam(':fecha_cita',  $datos['fecha_cita']);
+        $stmt->bindParam(':hora_cita',   $datos['hora_cita']);
+        $stmt->bindParam(':motivo',      $datos['motivo']);
+        $stmt->bindParam(':estado',      $datos['estado']);
+        return $stmt->execute();
+    }
+
+    public function eliminar($id) {
+        $query = "DELETE FROM " . $this->table . " WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $id);
+        return $stmt->execute();
+    }
 }
 ?>

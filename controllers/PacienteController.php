@@ -47,7 +47,6 @@ class PacienteController {
             'telefono' => $_POST['telefono'] ?? '',
             'email' => $_POST['email'] ?? '',
             'alergias' => $_POST['alergias'] ?? '',
-            'usuario_registro_id' => $_SESSION['user_id']
         ];
         
         if ($paciente->crear($datos)) {
@@ -208,10 +207,14 @@ class PacienteController {
                                             <td><?php echo $p['genero']; ?></td>
                                             <td>
                                                 <a href="index.php?action=paciente_ver&id=<?php echo $p['id']; ?>" class="action-btn">👁️</a>
+                                                <?php if (puedeEditar()): ?>
                                                 <a href="index.php?action=paciente_editar&id=<?php echo $p['id']; ?>" class="action-btn">✏️</a>
+                                                <?php endif; ?>
+                                                <?php if (esAdmin()): ?>
                                                 <a href="index.php?action=paciente_eliminar&id=<?php echo $p['id']; ?>" 
                                                    class="action-btn" 
                                                    onclick="return confirm('¿Está seguro de eliminar este paciente?')">🗑️</a>
+                                                <?php endif; ?>
                                             </td>
                                         </tr>
                                         <?php endforeach; ?>
