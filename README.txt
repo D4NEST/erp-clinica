@@ -146,6 +146,6 @@ CONTACTO
 --------
 
 Proyecto académico desarrollado para
-demostrar arquitectura MVC en PHP.
+demostrar arquitectura en PHP.
 
 =====================================
